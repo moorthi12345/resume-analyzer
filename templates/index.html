@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smart Resume Analyzer</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<nav class="navbar"><div class="logo">Smart <span>Resume Analyzer</span></div><div class="nav-links"><a href="/">Home</a><a href="#features">Features</a><a href="/updates">Updates</a></div></nav>
+<section class="hero"><div class="hero-content"><span class="badge">✦ AI-Style Resume Matching</span><h1>Make Your Resume <span>Job-Ready</span></h1><p>Upload your resume, paste a job description, and instantly see your skill match, missing keywords, and practical improvement suggestions.</p><a class="start-btn" href="#analyzer">Start Analysis ↓</a></div></section>
+<section class="analyzer-section" id="analyzer"><div class="container"><h2 class="section-title">Analyze Your Resume</h2><p class="section-description">Simple, fast and ATS-focused skill comparison.</p>
+{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash">{{ message }}</div>{% endfor %}{% endwith %}
+<form class="form-card" action="/analyze" method="POST" enctype="multipart/form-data" id="analyzeForm">
+<div class="form-group"><label>1. Upload Resume</label><label class="upload-box" id="uploadBox" for="resume"><div class="upload-icon">📄</div><strong id="fileName">Choose your PDF resume</strong><small>Maximum 5 MB · Text-based PDF recommended</small><input id="resume" name="resume" type="file" accept=".pdf" required></label></div>
+<div class="form-group"><label for="job_description">2. Paste Job Description</label><textarea id="job_description" name="job_description" placeholder="Example: We are looking for a Python Developer with Python, Flask, SQL, MongoDB, HTML, CSS and JavaScript..." required></textarea></div>
+<button class="analyze-btn" id="analyzeBtn" type="submit"><span id="btnText">Analyze My Resume</span></button>
+</form></div></section>
+<section class="features" id="features"><div class="container"><h2 class="section-title">What You Get</h2><div class="feature-grid">
+<div class="feature-card"><div class="feature-icon">📄</div><h3>PDF Extraction</h3><p>Reads selectable text from your resume PDF.</p></div><div class="feature-card"><div class="feature-icon">🎯</div><h3>Match Score</h3><p>Calculates your detected skill match percentage.</p></div><div class="feature-card"><div class="feature-icon">🔎</div><h3>Missing Skills</h3><p>Highlights job keywords not found in your resume.</p></div><div class="feature-card"><div class="feature-icon">💡</div><h3>Suggestions</h3><p>Gives practical ATS-friendly improvement tips.</p></div>
+</div></div></section><footer>© 2026 Smart Resume Analyzer · B.Tech IT Project</footer>
+<script>
+const input=document.getElementById('resume'), box=document.getElementById('uploadBox'), name=document.getElementById('fileName'), form=document.getElementById('analyzeForm'), btn=document.getElementById('analyzeBtn'), text=document.getElementById('btnText');
+input.addEventListener('change',()=>{name.textContent=input.files[0]?input.files[0].name:'Choose your PDF resume';});
+['dragenter','dragover'].forEach(e=>box.addEventListener(e,()=>box.classList.add('drag')));['dragleave','drop'].forEach(e=>box.addEventListener(e,()=>box.classList.remove('drag')));
+form.addEventListener('submit',()=>{btn.classList.add('loading');text.innerHTML='<span class="spinner"></span> Analyzing Resume...';});
+</script></body></html>
